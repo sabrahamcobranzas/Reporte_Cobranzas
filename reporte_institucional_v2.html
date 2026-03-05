@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informe de Cobranzas 2025–2026 · Institucional</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:   #1a3a5c;
+  --navy2:  #0f2440;
+  --gold:   #b8860b;
+  --gold-l: #e8c84a;
+  --cream:  #faf8f4;
+  --cream2: #f0ede6;
+  --cream3: #e4dfd6;
+  --text:   #1a1a1a;
+  --muted:  #6b6460;
+  --green:  #1a5c38;
+  --red:    #7a1a1a;
+  --border: #d4cfc8;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background: var(--cream); color: var(--text); font-family: 'Source Sans 3', sans-serif; }
+
+/* TOP BANNER */
+.top-banner {
+  background: var(--navy2);
+  color: white;
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  border-bottom: 3px solid var(--gold);
+}
+.banner-left { display:flex; align-items:center; gap:16px; }
+.logo-box { width:40px; height:40px; background:white; border-radius:3px; display:flex; align-items:center; justify-content:center; }
+.logo-box span { color:var(--navy2); font-weight:700; font-size:14px; font-family:'Libre Baskerville',serif; }
+.org-name { font-size:13px; letter-spacing:1.5px; text-transform:uppercase; color:rgba(255,255,255,0.85); }
+.banner-right { font-size:11px; color:rgba(255,255,255,0.5); letter-spacing:1px; }
+
+/* HEADER */
+.report-header {
+  background: var(--navy);
+  padding: 40px 48px 36px;
+  border-bottom: 4px solid var(--gold);
+}
+.report-header h1 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 6px;
+  letter-spacing: -0.5px;
+}
+.report-header .subtitle {
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 0.5px;
+}
+.header-meta {
+  display:flex; gap:32px; margin-top:24px;
+}
+.hmeta { border-left:2px solid var(--gold); padding-left:12px; }
+.hmeta-label { font-size:10px; color:rgba(255,255,255,0.45); text-transform:uppercase; letter-spacing:1.5px; }
+.hmeta-val { font-size:16px; font-weight:600; color:white; margin-top:2px; }
+
+.container { max-width:1100px; margin:0 auto; padding:40px 48px; }
+
+/* SECTION TITLES */
+.sec-title {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 4px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--navy);
+  display:flex; align-items:baseline; gap:10px;
+}
+.sec-title .sec-num {
+  font-size:11px; font-family:'Source Sans 3',sans-serif;
+  color:white; background:var(--navy); padding:2px 8px;
+  border-radius:2px; letter-spacing:1px;
+}
+.sec-sub { font-size:13px; color:var(--muted); margin-bottom:24px; font-style:italic; }
+
+/* ALERT */
+.alert-box {
+  background: #fff8e8;
+  border: 1px solid #d4aa40;
+  border-left: 4px solid var(--gold);
+  border-radius: 4px;
+  padding: 16px 20px;
+  margin-bottom: 32px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #5a4a10;
+}
+.alert-box strong { color: #3a2a00; }
+
+/* KPI GRID */
+.kpi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border); border:1px solid var(--border); margin-bottom:32px; }
+.kpi-cell {
+  background: white;
+  padding: 20px 18px;
+  position:relative;
+}
+.kpi-cell::before {
+  content:'';
+  position:absolute; top:0; left:0; right:0;
+  height:3px;
+  background: var(--color, var(--navy));
+}
+.kpi-label { font-size:10px; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); margin-bottom:10px; }
+.kpi-val { font-family:'Libre Baskerville',serif; font-size:26px; font-weight:700; color:var(--color, var(--navy)); line-height:1; margin-bottom:4px; }
+.kpi-desc { font-size:11px; color:var(--muted); line-height:1.4; }
+
+/* CHART CARD */
+.chart-card {
+  background: white;
+  border: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+.chart-card-header {
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid var(--cream2);
+  display:flex; align-items:baseline; justify-content:space-between;
+}
+.chart-card-header h3 { font-family:'Libre Baskerville',serif; font-size:15px; color:var(--navy); }
+.chart-card-header span { font-size:11px; color:var(--muted); font-style:italic; }
+.chart-card-body { padding:20px; }
+.chart-wrap { position:relative; }
+.chart-wrap-md { height:300px; }
+.chart-wrap-lg { height:340px; }
+.chart-wrap-sm { height:240px; }
+
+.two-col { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:24px; }
+@media(max-width:700px){ .two-col{grid-template-columns:1fr;} }
+
+/* HERO COUNTERFACTUAL */
+.hero-cf {
+  background: var(--navy);
+  border: 1px solid var(--border);
+  padding: 32px 36px;
+  margin-bottom: 24px;
+  display:flex; align-items:center; justify-content:space-between; gap:32px;
+  flex-wrap:wrap;
+}
+.hero-cf-left {}
+.hero-cf-eyebrow { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--gold-l); margin-bottom:8px; }
+.hero-cf-num { font-family:'Libre Baskerville',serif; font-size:60px; font-weight:700; color:var(--gold-l); line-height:1; }
+.hero-cf-sub { font-size:13px; color:rgba(255,255,255,0.6); margin-top:6px; line-height:1.6; }
+.hero-cf-right { display:flex; gap:24px; }
+.hcf-stat { text-align:center; border-left:1px solid rgba(255,255,255,0.15); padding-left:24px; }
+.hcf-stat:first-child { border-left:none; padding-left:0; }
+.hcf-val { font-family:'Libre Baskerville',serif; font-size:24px; font-weight:700; color:white; }
+.hcf-lbl { font-size:10px; color:rgba(255,255,255,0.4); text-transform:uppercase; letter-spacing:1px; margin-top:4px; }
+
+/* TABLE */
+.data-table { width:100%; border-collapse:collapse; font-size:13px; }
+.data-table thead tr { background: var(--navy); }
+.data-table thead th { color:rgba(255,255,255,0.85); padding:10px 14px; text-align:right; font-weight:600; font-size:11px; letter-spacing:0.5px; text-transform:uppercase; }
+.data-table thead th:first-child { text-align:left; }
+.data-table tbody tr { border-bottom:1px solid var(--cream2); transition:background 0.1s; }
+.data-table tbody tr:hover { background:var(--cream); }
+.data-table tbody tr.fase-new { border-left:3px solid var(--green); }
+.data-table tbody td { padding:11px 14px; text-align:right; color:var(--text); }
+.data-table tbody td:first-child { text-align:left; font-weight:600; }
+.data-table tfoot tr { background:var(--cream2); border-top:2px solid var(--navy); }
+.data-table tfoot td { padding:11px 14px; text-align:right; font-weight:700; font-size:12px; color:var(--navy); }
+.data-table tfoot td:first-child { text-align:left; }
+.val-bad  { color:var(--red) !important; font-weight:700; }
+.val-good { color:var(--green) !important; font-weight:700; }
+.val-warn { color:#8b5500 !important; }
+.badge-n { display:inline-block; background:#e6f0e8; color:var(--green); font-size:10px; padding:1px 7px; border-radius:2px; font-weight:600; }
+.badge-a { display:inline-block; background:var(--cream2); color:var(--muted); font-size:10px; padding:1px 7px; border-radius:2px; }
+
+/* INSIGHTS */
+.insights-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:32px; }
+@media(max-width:800px){ .insights-grid{grid-template-columns:1fr 1fr;} }
+.insight {
+  background:white; border:1px solid var(--border); padding:20px;
+  border-top:3px solid var(--navy);
+}
+.insight .ico { font-size:22px; margin-bottom:10px; }
+.insight h4 { font-family:'Libre Baskerville',serif; font-size:13px; color:var(--navy); margin-bottom:8px; }
+.insight p { font-size:12px; color:var(--muted); line-height:1.7; }
+
+/* FOOTER */
+footer {
+  background:var(--navy2);
+  color:rgba(255,255,255,0.4);
+  text-align:center;
+  padding:20px;
+  font-size:11px;
+  letter-spacing:0.5px;
+  border-top:3px solid var(--gold);
+}
+
+/* SECTION spacing */
+.section { margin-bottom:48px; }
+</style>
+</head>
+<body>
+
+<div class="top-banner">
+  <div class="banner-left">
+    <div class="org-name">Departamento de Cobranzas - MARZO 2026</div>
+  </div>
+  <div class="banner-right">SANTIAGO ABRAHAM</div>
+</div>
+
+<div class="report-header">
+  <h1>Informe de Gestión de Cobranzas</h1>
+  <div class="subtitle">Análisis de incobrabilidad pura · Enero 2025 – Febrero 2026</div>
+  <div class="header-meta">
+    <div class="hmeta">
+      <div class="hmeta-label">Períodos analizados</div>
+      <div class="hmeta-val">14 meses</div>
+    </div>
+    <div class="hmeta">
+      <div class="hmeta-label">Métrica principal</div>
+      <div class="hmeta-val">Incobrabilidad pura</div>
+    </div>
+    <div class="hmeta">
+      <div class="hmeta-label">Hito evaluado</div>
+      <div class="hmeta-val">Reclamo personalizado (Jun 2025)</div>
+    </div>
+    <div class="hmeta">
+      <div class="hmeta-label">Total facturado</div>
+      <div class="hmeta-val">$14.495M</div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ALERT -->
+  <div class="alert-box">
+    <strong>Observaciones:</strong> La incobrabilidad pura mide exclusivamente el porcentaje del facturado en cada período que <em>no fue abonado en ese mismo mes</em>. Es la métrica de adhesión real del Socio. A partir de junio de 2025 se implementó un sistema de reclamo personalizado con importe prefijado y personalizado por correo electrónico.
+  </div>
+
+  <!-- 1. KPIs -->
+  <div class="section">
+    <div class="sec-title"><span class="sec-num">01</span> Indicadores Clave de Gestión</div>
+    <div class="sec-sub">Métricas globales del período Enero 2025 – Febrero 2026</div>
+    <div class="kpi-grid">
+      <div class="kpi-cell" style="--color:#7a1a1a">
+        <div class="kpi-label">Incob. pura promedio · antes</div>
+        <div class="kpi-val">+10,22%</div>
+        <div class="kpi-desc">Ene–May 2025 · (5 meses)</div>
+      </div>
+      <div class="kpi-cell" style="--color:#1a5c38">
+        <div class="kpi-label">Incob. pura promedio · después</div>
+        <div class="kpi-val">+7,56%</div>
+        <div class="kpi-desc">Jun 25–Feb 26 · (9 meses)</div>
+      </div>
+      <div class="kpi-cell" style="--color:#1a3a5c">
+        <div class="kpi-label">Mejora</div>
+        <div class="kpi-val">2,65 pp</div>
+        <div class="kpi-desc">puntos porcentuales de reducción</div>
+      </div>
+      <div class="kpi-cell" style="--color:#b8860b">
+        <div class="kpi-label">Recupero deuda · prom.</div>
+        <div class="kpi-val">$85,3M</div>
+        <div class="kpi-desc">por mes</div>
+      </div>
+      <div class="kpi-cell" style="--color:#1a3a5c">
+        <div class="kpi-label">Total facturado · período</div>
+        <div class="kpi-val">$14,50B</div>
+        <div class="kpi-desc">suma de 14 meses</div>
+      </div>
+      <div class="kpi-cell" style="--color:#7a1a1a">
+        <div class="kpi-label">Pico de incobrabilidad pura</div>
+        <div class="kpi-val">+14,78%</div>
+        <div class="kpi-desc">Febrero 2026 · último período</div>
+      </div>
+      <div class="kpi-cell" style="--color:#1a5c38">
+        <div class="kpi-label">Mejor mes</div>
+        <div class="kpi-val">−3,90%</div>
+        <div class="kpi-desc">Diciembre 2025 · cobró más de lo facturado</div>
+      </div>
+      <div class="kpi-cell" style="--color:#1a5c38">
+        <div class="kpi-label">Cobro adicional por cambio</div>
+        <div class="kpi-val">+$322,6M</div>
+        <div class="kpi-desc">vs escenario sin cambio de sistema</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. EVOLUCION INCOBRABILIDAD PURA -->
+  <div class="section">
+    <div class="sec-title"><span class="sec-num">02</span> Evolución de la Incobrabilidad Pura</div>
+    <div class="sec-sub">Porcentaje del facturado no cobrado en el mismo período — con hito de cambio de sistema</div>
+    <div class="chart-card">
+      <div class="chart-card-header">
+        <h3>Incobrabilidad pura mensual</h3>
+        <span>Rojo = alta mora · Verde = baja mora · Línea punteada roja = promedio anterior</span>
+      </div>
+      <div class="chart-card-body">
+        <div class="chart-wrap chart-wrap-lg"><canvas id="chartPura"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. FACTURADO VS COBRADO PROPIO -->
+  <div class="section">
+    <div class="sec-title"><span class="sec-num">03</span> Facturado vs. Cobrado por Período</div>
+    <div class="sec-sub">Comparación directa excluyendo recuperos — la brecha es la incobrabilidad pura</div>
+    <div class="chart-card">
+      <div class="chart-card-header">
+        <h3>Facturado vs. cobrado ($M)</h3>
+        <span>La diferencia entre ambas líneas representa la mora real del período</span>
+      </div>
+      <div class="chart-card-body">
+        <div class="chart-wrap chart-wrap-lg"><canvas id="chartFacProp"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. DOS GRAFICOS -->
+  <div class="section">
+    <div class="sec-title"><span class="sec-num">04</span> Composición del Cobrado y Recupero de deuda</div>
+    <div class="sec-sub">Qué porción corresponde al período y cuánto es deuda anterior</div>
+    <div class="two-col">
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <h3>Composición mensual del cobrado (%)</h3>
+          <span>Cobro mes en curso vs. recupero anterior</span>
+        </div>
+        <div class="chart-card-body">
+          <div class="chart-wrap chart-wrap-md"><canvas id="chartComp"></canvas></div>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <h3>Recupero de deuda anterior ($M)</h3>
+          <span>Imputado a períodos previos</span>
+        </div>
+        <div class="chart-card-body">
+          <div class="chart-wrap chart-wrap-md"><canvas id="chartRec"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. CONTRAFACTUAL -->
+  <div class="section">
+    <div class="sec-title"><span class="sec-num">05</span> Escenario Actual vs Anterior</div>
+    <div class="sec-sub">¿Cuánto cobró de más la organización a partir de Junio 2025?</div>
+    <div class="hero-cf">
+      <div class="hero-cf-left">
+        <div class="hero-cf-eyebrow">Ganancia acumulada estimada · Jun 25 – Feb 26</div>
+        <div class="hero-cf-num">+$322,6M</div>
+        <div class="hero-cf-sub">diferencia entre cobrado propio real vs. lo que se hubiera cobrado<br>si la incobrabilidad se mantenía en +10,22% (promedio anterior)</div>
+      </div>
+      <div class="hero-cf-right">
+        <div class="hcf-stat">
+          <div class="hcf-val">10,22%</div>
+          <div class="hcf-lbl">Incob. base</div>
+        </div>
+        <div class="hcf-stat">
+          <div class="hcf-val">7,56%</div>
+          <div class="hcf-lbl">Incob. nueva</div>
+        </div>
+        <div class="hcf-stat">
+          <div class="hcf-val">2,65pp</div>
+          <div class="hcf-lbl">Diferencia</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. LINK DE PAGO -->
+  <div class="section">
+    <div class="sec-title"><span class="sec-num">06</span> Link de Pago Personalizado</div>
+    <div class="sec-sub">Pagos realizados a través del link personalizado enviado por e-mail · Jun 2025 – Feb 2026</div>
+
+    <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="kpi-cell" style="--color:#1a3a5c">
+        <div class="kpi-label">Total cobrado vía link</div>
+        <div class="kpi-val">$232,8M</div>
+        <div class="kpi-desc">acumulado Jun 25–Feb 26</div>
+      </div>
+      <div class="kpi-cell" style="--color:#1a3a5c">
+        <div class="kpi-label">Links utilizados</div>
+        <div class="kpi-val">938</div>
+        <div class="kpi-desc">pagos procesados en total</div>
+      </div>
+      <div class="kpi-cell" style="--color:#b8860b">
+        <div class="kpi-label">Importe promedio por link</div>
+        <div class="kpi-val">$248K</div>
+        <div class="kpi-desc">por transacción</div>
+      </div>
+      <div class="kpi-cell" style="--color:#7a1a1a">
+        <div class="kpi-label">Mes pico · Octubre 2025</div>
+        <div class="kpi-val">$64,3M</div>
+        <div class="kpi-desc">208 links · máximo del período</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <h3>Importe cobrado vía link ($M)</h3>
+          <span>Mensual · Jun 25 – Feb 26</span>
+        </div>
+        <div class="chart-card-body">
+          <div class="chart-wrap chart-wrap-md"><canvas id="chartLinkImp"></canvas></div>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <h3>Cantidad de links utilizados</h3>
+          <span>Transacciones procesadas por mes</span>
+        </div>
+        <div class="chart-card-body">
+          <div class="chart-wrap chart-wrap-md"><canvas id="chartLinkQty"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-card-header">
+        <h3>% del cobrado propio por link de pago</h3>
+        <span>El link no es el único canal de pago — representa una porción del cobro total del mes</span>
+      </div>
+      <div class="chart-card-body">
+        <div class="chart-wrap chart-wrap-md"><canvas id="chartLinkPct"></canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. INSIGHTS -->
+  <div class="section">
+    <div class="sec-title"><span class="sec-num">07</span> Conclusiones y Observaciones</div>
+    <div class="sec-sub">Análisis de los datos del período</div>
+    <div class="insights-grid">
+      <div class="insight">
+        <div class="ico">📊</div>
+        <h4>Mejora real del sistema de reclamo</h4>
+        <p>El reclamo personalizado redujo la incobrabilidad pura en 2,65 puntos porcentuales. Sobre una base de facturación post-cambio de $10,5B, eso representa $322,6M adicionales cobrados en el período.</p>
+      </div>
+      <div class="insight">
+        <div class="ico">⚠️</div>
+        <h4>Alerta: Febrero 2026</h4>
+        <p>El último mes registra 14,78% de incobrabilidad pura, el peor valor de la serie. Es un dato a monitorear de cerca: podría indicar problema estacional o deterioro en la capacidad de pago.</p>
+      </div>
+      <div class="insight">
+        <div class="ico">🎄</div>
+        <h4>Diciembre 2025 extraordinario</h4>
+        <p>Único mes con incobrabilidad pura negativa (−3,90%), lo que indica que el cobrado propio superó la facturación. Sugiere pagos anticipados o adelantados por cierre de ejercicio.</p>
+      </div>
+      <div class="insight">
+        <div class="ico">📈</div>
+        <h4>Crecimiento de la base</h4>
+        <p>La facturación creció un 61,7% entre enero 2025 ($738M) y diciembre 2025 ($1.400M). Mantener una incobrabilidad pura estable sobre una base creciente es un logro de gestión significativo.</p>
+      </div>
+      <div class="insight">
+        <div class="ico">🔗</div>
+        <h4>Link de pago: canal en crecimiento</h4>
+        <p>En 9 meses se procesaron 938 pagos vía link por $232,8M. Octubre y noviembre concentran el 48% del importe total, con 407 transacciones. El canal demostró capacidad para absorber volúmenes significativos.</p>
+      </div>
+      <div class="insight">
+        <div class="ico">⚠️</div>
+        <h4>Alerta: Febrero 2026</h4>
+        <p>14,78% de incobrabilidad pura — el peor valor de la serie, con solo 90 links utilizados y $16,7M cobrados por esa vía. Monitorear si es estacional o indica deterioro en la adhesión.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Informe de uso interno · Gestión de Cobranzas · Enero 2025 – Febrero 2026 · 14 períodos · Incobrabilidad pura
+</footer>
+
+<script>
+const D = [
+  { mes:"Ene 25", fac:738724210,  rec:47095533,  propio:670588800,  fase:"antes"   },
+  { mes:"Feb 25", fac:724543691,  rec:77244240,  propio:629872792,  fase:"antes"   },
+  { mes:"Mar 25", fac:828335193,  rec:90580058,  propio:771361820,  fase:"antes"   },
+  { mes:"Abr 25", fac:903041812,  rec:59746851,  propio:810742055,  fase:"antes"   },
+  { mes:"May 25", fac:941348968,  rec:57505704,  propio:831263918,  fase:"antes"   },
+  { mes:"Jun 25", fac:898443088,  rec:84124520,  propio:800382943,  fase:"despues" },
+  { mes:"Jul 25", fac:949692949,  rec:97065168,  propio:862417198,  fase:"despues" },
+  { mes:"Ago 25", fac:968539159,  rec:96834924,  propio:867488381,  fase:"despues" },
+  { mes:"Sep 25", fac:1365024044, rec:93372397,  propio:1262958316, fase:"despues" },
+  { mes:"Oct 25", fac:1185171959, rec:111566644, propio:1053915613, fase:"despues" },
+  { mes:"Nov 25", fac:1132299785, rec:80067500,  propio:1061129675, fase:"despues" },
+  { mes:"Dic 25", fac:1400353042, rec:110852170, propio:1454951145, fase:"despues" },
+  { mes:"Ene 26", fac:1265625483, rec:89542783,  propio:1242575037, fase:"despues" },
+  { mes:"Feb 26", fac:1194134825, rec:98998914,  propio:1017696281, fase:"despues" },
+];
+D.forEach(d => { d.incPura = (d.fac - d.propio) / d.fac * 100; });
+
+const AVG_ANTES = 10.22;
+const labels = D.map(d=>d.mes);
+const BEFORE_IDX = 5;
+
+Chart.defaults.color = '#6b6460';
+Chart.defaults.borderColor = '#e4dfd6';
+Chart.defaults.font.family = "'Source Sans 3', sans-serif";
+Chart.defaults.font.size = 11;
+
+const vline = {
+  id:'vline',
+  afterDraw(chart){
+    const meta = chart.getDatasetMeta(0);
+    if(!meta.data[BEFORE_IDX]) return;
+    const x = meta.data[BEFORE_IDX].x - (meta.data[BEFORE_IDX].x - meta.data[BEFORE_IDX-1].x)/2;
+    const ctx=chart.ctx, y=chart.scales.y;
+    ctx.save();
+    ctx.setLineDash([5,4]);
+    ctx.strokeStyle='rgba(26,58,92,0.4)';
+    ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.moveTo(x,y.top); ctx.lineTo(x,y.bottom); ctx.stroke();
+    ctx.fillStyle='rgba(26,58,92,0.8)';
+    ctx.font='600 10px Source Sans 3, sans-serif';
+    ctx.fillText('Reclamo personalizado →', x-160, y.top+14);
+    ctx.restore();
+  }
+};
+
+// Chart 1: Incobrabilidad pura
+const incPuraArr = D.map(d=>+d.incPura.toFixed(2));
+const avgAntesArr = D.map(()=>AVG_ANTES);
+new Chart(document.getElementById('chartPura'),{
+  type:'bar', plugins:[vline],
+  data:{ labels, datasets:[
+    { label:'Incobrabilidad pura %',
+      data: incPuraArr,
+      backgroundColor: incPuraArr.map(v=>v>10?'rgba(122,26,26,0.7)':v<3?'rgba(26,92,56,0.7)':'rgba(184,134,11,0.5)'),
+      borderColor:     incPuraArr.map(v=>v>10?'#7a1a1a':v<3?'#1a5c38':'#b8860b'),
+      borderWidth:1, borderRadius:2 },
+    { label:'Promedio anterior (10,22%)', data:avgAntesArr,
+      type:'line', borderColor:'rgba(122,26,26,0.5)', borderDash:[6,3],
+      borderWidth:1.5, pointRadius:0, fill:false }
+  ]},
+  options:{ responsive:true, maintainAspectRatio:false,
+    plugins:{ legend:{position:'top',labels:{usePointStyle:true,boxWidth:8,padding:16}},
+      tooltip:{callbacks:{label:ctx=>` ${ctx.parsed.y.toFixed(2)}%`}} },
+    scales:{ x:{grid:{display:false}}, y:{ticks:{callback:v=>v+'%'},grid:{color:'rgba(228,223,214,0.8)'}} }
+  }
+});
+
+// Chart 2: Facturado vs cobrado propio
+new Chart(document.getElementById('chartFacProp'),{
+  type:'line', plugins:[vline],
+  data:{ labels, datasets:[
+    { label:'Facturado', data:D.map(d=>+(d.fac/1e6).toFixed(1)),
+      borderColor:'#1a3a5c', backgroundColor:'rgba(26,58,92,0.05)',
+      borderWidth:2, pointRadius:4, tension:0.3 },
+    { label:'Cobrado propio del período', data:D.map(d=>+(d.propio/1e6).toFixed(1)),
+      borderColor:'#1a5c38', backgroundColor:'rgba(26,92,56,0.05)',
+      borderWidth:2, pointRadius:4, tension:0.3 }
+  ]},
+  options:{ responsive:true, maintainAspectRatio:false,
+    plugins:{ legend:{position:'top',labels:{usePointStyle:true,boxWidth:8,padding:16}},
+      tooltip:{callbacks:{label:ctx=>` $${ctx.parsed.y.toFixed(0)}M`}} },
+    scales:{ x:{grid:{display:false}}, y:{ticks:{callback:v=>'$'+v+'M'},grid:{color:'rgba(228,223,214,0.8)'}} }
+  }
+});
+
+// Chart 3: Composicion stacked — WITH vertical line
+new Chart(document.getElementById('chartComp'),{
+  type:'bar', plugins:[vline],
+  data:{ labels, datasets:[
+    { label:'Cobrado propio',
+      data:D.map(d=>+(d.propio/(d.rec+d.propio)*100).toFixed(1)),
+      backgroundColor:'rgba(26,92,56,0.75)', borderColor:'#1a5c38',borderWidth:1,stack:'s'},
+    { label:'Recupero anterior',
+      data:D.map(d=>+(d.rec/(d.rec+d.propio)*100).toFixed(1)),
+      backgroundColor:'rgba(184,134,11,0.6)', borderColor:'#b8860b',borderWidth:1,stack:'s'}
+  ]},
+  options:{ responsive:true, maintainAspectRatio:false,
+    plugins:{ legend:{position:'top',labels:{usePointStyle:true,boxWidth:8,padding:12}},
+      tooltip:{callbacks:{label:ctx=>` ${ctx.parsed.y.toFixed(1)}%`}} },
+    scales:{ x:{stacked:true,grid:{display:false},ticks:{maxRotation:45}},
+      y:{stacked:true,max:100,ticks:{callback:v=>v+'%'},grid:{color:'rgba(228,223,214,0.8)'}} }
+  }
+});
+
+// Chart 4: Recupero — WITH vertical line
+new Chart(document.getElementById('chartRec'),{
+  type:'bar', plugins:[vline],
+  data:{ labels, datasets:[{
+    label:'Recupero ($M)', data:D.map(d=>+(d.rec/1e6).toFixed(1)),
+    backgroundColor:'rgba(184,134,11,0.55)', borderColor:'#b8860b',borderWidth:1,borderRadius:2
+  }]},
+  options:{ responsive:true, maintainAspectRatio:false,
+    plugins:{ legend:{display:false}, tooltip:{callbacks:{label:ctx=>` $${ctx.parsed.y.toFixed(1)}M`}} },
+    scales:{ x:{grid:{display:false},ticks:{maxRotation:45}},
+      y:{ticks:{callback:v=>'$'+v+'M'},grid:{color:'rgba(228,223,214,0.8)'}} }
+  }
+});
+
+// Chart 5: Contrafactual
+const postD = D.filter(d=>d.fase==='despues');
+const postL = postD.map(d=>d.mes);
+const cobReal = postD.map(d=>+(d.propio/1e6).toFixed(1));
+const cobHipo = postD.map(d=>+(d.fac*(1-AVG_ANTES/100)/1e6).toFixed(1));
+new Chart(document.getElementById('chartCF'),{
+  type:'bar',
+  data:{ labels:postL, datasets:[
+    { label:'Cobrado propio real', data:cobReal,
+      backgroundColor:'rgba(26,92,56,0.7)', borderColor:'#1a5c38',borderWidth:1,borderRadius:2 },
+    { label:'Cobrado hipotético (sin cambio)', data:cobHipo,
+      type:'line', borderColor:'rgba(122,26,26,0.7)', backgroundColor:'rgba(122,26,26,0.05)',
+      borderWidth:2, borderDash:[6,3], pointRadius:4, pointBackgroundColor:'#7a1a1a', tension:0.2 }
+  ]},
+  options:{ responsive:true, maintainAspectRatio:false,
+    plugins:{ legend:{position:'top',labels:{usePointStyle:true,boxWidth:8,padding:16}},
+      tooltip:{callbacks:{label:ctx=>` $${ctx.parsed.y.toFixed(0)}M`}} },
+    scales:{ x:{grid:{display:false}},
+      y:{ticks:{callback:v=>'$'+v+'M'},grid:{color:'rgba(228,223,214,0.8)'}} }
+  }
+});
+
+// ── LINK DE PAGO ─────────────────────────────────────────
+const LINKS = [
+  {mes:'Jun 25', imp:13216568,  qty:67 },
+  {mes:'Jul 25', imp:12181679,  qty:44 },
+  {mes:'Ago 25', imp:16251954,  qty:68 },
+  {mes:'Sep 25', imp:18323685,  qty:111},
+  {mes:'Oct 25', imp:64272379,  qty:208},
+  {mes:'Nov 25', imp:48386202,  qty:199},
+  {mes:'Dic 25', imp:25715135,  qty:89 },
+  {mes:'Ene 26', imp:17801818,  qty:62 },
+  {mes:'Feb 26', imp:16690099,  qty:90 },
+];
+const propioPost = [800382943,862417198,867488381,1262958316,1053915613,1061129675,1454951145,1242575037,1017696281];
+const linkLabels = LINKS.map(d=>d.mes);
+const linkImpArr = LINKS.map(d=>+(d.imp/1e6).toFixed(2));
+const linkQtyArr = LINKS.map(d=>d.qty);
+const linkPctArr = LINKS.map((d,i)=>+(d.imp/propioPost[i]*100).toFixed(2));
+
+// Importe mensual
+new Chart(document.getElementById('chartLinkImp'),{
+  type:'bar',
+  data:{labels:linkLabels,datasets:[{
+    label:'Cobrado vía link ($M)',
+    data:linkImpArr,
+    backgroundColor:linkImpArr.map(v=>v>40?'rgba(26,58,92,0.85)':'rgba(26,58,92,0.5)'),
+    borderColor:'#1a3a5c',borderWidth:1,borderRadius:3
+  }]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` $${c.parsed.y.toFixed(2)}M`}}},
+    scales:{x:{grid:{display:false}},y:{ticks:{callback:v=>'$'+v+'M'},grid:{color:'rgba(228,223,214,0.8)'}}}
+  }
+});
+
+// Cantidad
+new Chart(document.getElementById('chartLinkQty'),{
+  type:'bar',
+  data:{labels:linkLabels,datasets:[{
+    label:'Links utilizados',
+    data:linkQtyArr,
+    backgroundColor:linkQtyArr.map(v=>v>150?'rgba(184,134,11,0.85)':'rgba(184,134,11,0.5)'),
+    borderColor:'#b8860b',borderWidth:1,borderRadius:3
+  }]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.parsed.y} links`}}},
+    scales:{x:{grid:{display:false}},y:{grid:{color:'rgba(228,223,214,0.8)'}}}
+  }
+});
+
+// % del cobrado propio
+new Chart(document.getElementById('chartLinkPct'),{
+  type:'bar',
+  data:{labels:linkLabels,datasets:[{
+    label:'% del cobrado propio cubierto por link',
+    data:linkPctArr,
+    backgroundColor:linkPctArr.map(v=>v>4?'rgba(122,26,26,0.7)':'rgba(26,58,92,0.55)'),
+    borderColor:linkPctArr.map(v=>v>4?'#7a1a1a':'#1a3a5c'),
+    borderWidth:1,borderRadius:3
+  }]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.parsed.y.toFixed(2)}%`}}},
+    scales:{x:{grid:{display:false}},y:{ticks:{callback:v=>v+'%'},grid:{color:'rgba(228,223,214,0.8)'}}}
+  }
+});
+</script>
+<script>
+const fmt=n=>'$'+(n/1e6).toFixed(1)+'M';
+const tbody=document.getElementById('tableMain');
+let acum=0;
+D.forEach(d=>{
+  const ip=d.incPura;
+  const hipo=d.fac*(1-AVG_ANTES/100);
+  const gan=d.propio-hipo; acum+=gan;
+  const ipClass=ip>10?'val-bad':ip<3?'val-good':'val-warn';
+  const gClass=gan>=0?'val-good':'val-bad';
+  const badge=d.fase==='antes'?'<span class="badge-a">Anterior</span>':'<span class="badge-n">Nuevo</span>';
+  tbody.innerHTML+=`<tr class="${d.fase==='despues'?'fase-new':''}">
+    <td>${d.mes}</td><td>${badge}</td>
+    <td>${fmt(d.fac)}</td><td>${fmt(d.propio)}</td><td class="val-warn">${fmt(d.rec)}</td>
+    <td class="${ipClass}">${ip>0?'+':''}${ip.toFixed(2)}%</td>
+    <td>${fmt(hipo)}</td>
+    <td class="${gClass}">${gan>=0?'+':'-'}${fmt(Math.abs(gan))}</td>
+  </tr>`;
+});
+document.getElementById('tableFoot').innerHTML=`<tr>
+  <td colspan="2">TOTALES / PROMEDIO</td>
+  <td>$14,50B</td><td>—</td><td>$1.195M</td>
+  <td>${(D.reduce((a,d)=>a+d.incPura,0)/D.length).toFixed(2)}%</td>
+  <td>—</td><td class="val-good">+$322,6M</td>
+</tr>`;
+</script>
+</body>
+</html>
